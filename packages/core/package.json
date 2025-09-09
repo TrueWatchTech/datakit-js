@@ -1,0 +1,24 @@
+{
+    "name": "@truewatchtech/browser-core",
+    "version": "3.2.32",
+    "main": "cjs/index.js",
+    "module": "esm/index.js",
+    "types": "types/index.d.ts",
+    "scripts": {
+        "build": "run-p build:cjs build:esm",
+        "build:cjs": "rm -rf cjs && babel --config-file ./babel.cjs.json --out-dir cjs ./src",
+        "build:esm": "rm -rf esm && babel --config-file ./babel.esm.json --out-dir esm ./src "
+    },
+    "keywords": [
+        "dataflux",
+        "logs",
+        "sdk"
+    ],
+    "repository": {
+        "url": "https://github.com/TrueWatchTech/datakit-js",
+        "type": "git",
+        "directory": "packages/core"
+    },
+    "author": "dataflux",
+    "license": "MIT"
+}

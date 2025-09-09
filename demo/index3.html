@@ -1,0 +1,77 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="./dataflux-rum.js"></script>
+    <script src="./dataflux-logs.js"></script>
+    <script>
+      window.DATAFLUX_RUM &&
+        window.DATAFLUX_RUM.init({
+          applicationId: 'dcl_test',
+          datakitOrigin: 'http://172.16.212.186:9529',
+          service: 'browser',
+          env: 'production',
+          version: '1.0.0',
+          sessionSampleRate: 100,
+          sampleRate: 100,
+          traceType: 'w3c_traceparent_64bit',
+          sessionReplaySampleRate: 100,
+          trackInteractions: true,
+          trackFrustrations: true,
+          trackSessionAcrossSubdomains: true,
+          allowedDDTracingOrigins: ['http://testing-ft2x-api.truewatchtech.cn']
+        })
+      window.DATAFLUX_RUM && window.DATAFLUX_RUM.startSessionReplayRecording()
+      window.DATAFLUX_LOGS &&
+        window.DATAFLUX_LOGS.init({
+          datakitOrigin: 'http://172.16.212.186:9529',
+          version: '0.1',
+          service: 'adf(adf)"""\\"{} }: sdfxx\\a \df(adf\)\{} }',
+          trackSessionAcrossSubdomains: true
+        })
+    </script>
+    <script src="https://unpkg.com/vue@2/dist/vue.js"></script>
+    <script src="https://unpkg.com/vue-router@3/dist/vue-router.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Hello App!</h1>
+      <p>
+        <router-link to="/foo">Go to Foo</router-link>
+        <router-link to="/bar">Go to Bar</router-link>
+      </p>
+      <!-- Router outlet -->
+      <!-- Components matched by routes will be rendered here -->
+      <router-view></router-view>
+    </div>
+    <script>
+      const Foo = { template: '<div>foo</div>' }
+      const Bar = { template: '<div>bar</div>' }
+
+      // 2. Define routes
+      // Each route should map to a component. The "component" can be
+      // a component constructor created by Vue.extend(),
+      // or just a component configuration object.
+      // We'll discuss nested routes later.
+      const routes = [
+        { path: '/foo', component: Foo },
+        { path: '/bar', component: Bar }
+      ]
+
+      // 3. Create router instance and pass `routes` configuration
+      // You can also pass other configuration parameters, but let's keep it simple for now.
+      const router = new VueRouter({
+        mode: 'history',
+        routes // (shorthand) equivalent to routes: routes
+      })
+
+      // 4. Create and mount the root instance.
+      // Remember to inject the router through the router configuration parameter,
+      // so that the entire application has routing functionality
+      const app = new Vue({
+        router
+      }).$mount('#app')
+    </script>
+  </body>
+</html>
